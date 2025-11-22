@@ -1,0 +1,33 @@
+ALGORITHM compter_caracteres
+VAR
+    ch : caractère
+    i, mots, voyelles, longueur : entier
+BEGIN
+    mots = 0
+    voyelles = 0
+    longueur = 0
+    i = 0
+    
+    READ(ch)
+    
+    WHILE (ch ≠ '.') DO
+        longueur ← longueur + 1
+        
+        IF (ch = ' ') THEN
+            mots = mots + 1
+        END_IF
+        
+        IF (ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR 
+            ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U') THEN
+            voyelles = voyelles + 1
+        END_IF
+        
+        READ(ch)
+    END_WHILE
+
+    mots = mots + 1
+    
+    WRITE("Nombre de caractères : ", longueur)
+    WRITE("Nombre de mots : ", mots)
+    WRITE("Nombre de voyelles : ", voyelles)
+END
